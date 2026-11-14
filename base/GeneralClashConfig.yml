@@ -9,4 +9,8 @@ mode: rule
 log-level: info
 
 external-controller: 127.0.0.1:9090
+
+dns:
+  fake-ip-filter:
+    - '+.nas.yq59.top'
   
