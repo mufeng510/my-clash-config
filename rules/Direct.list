@@ -7,3 +7,8 @@ DOMAIN-SUFFIX, steamstatic.com
 DOMAIN-SUFFIX, steamcontent.com
 DOMAIN-SUFFIX, akamaized.net
 DOMAIN-SUFFIX, akamaihd.net
+
+DOMAIN-SUFFIX, hcaptcha.com
+
+DOMAIN-SUFFIX, local
+DOMAIN-SUFFIX, test
