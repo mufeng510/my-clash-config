@@ -12,3 +12,8 @@ DOMAIN-SUFFIX, hcaptcha.com
 
 DOMAIN-SUFFIX, local
 DOMAIN-SUFFIX, test
+
+# Apple 认证（直连，避免机场节点 IP 被 Apple 风控）
+DOMAIN, gsa.apple.com
+DOMAIN, idmsa.apple.com
+DOMAIN, developerservices2.apple.com

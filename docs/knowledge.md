@@ -10,6 +10,7 @@
 - `rules/OpenCode.list` 已有 `DOMAIN-SUFFIX, opencode.ai`，可覆盖 `models.opencode.ai` 子域。
 - 用户确认（2026-11-21）：`models.opencode.ai` 故意放在 `rules/Proxy.list` 走 🚀 节点选择组，而非 OpenCode 专用组。**后续不要因为看到 OpenCode.list 的覆盖率而把它"修正"移走。**
 - `models.dev` 同批加入 `rules/Proxy.list`，无歧义。
+- Apple 认证域名 `gsa.apple.com`、`idmsa.apple.com`、`developerservices2.apple.com` 放在 `rules/Direct.list`（`config.ini` 第一条 ruleset，优先于 `Proxy.list` 和 ACL4SSR `Apple.list`），并已从 `rules/Proxy.list` 删除 `DOMAIN, gsa.apple.com`，避免冲突。原因：机场节点 IP 常被 Apple 风控拉黑，登录会误报密码错误。
 
 ## 规则集来源
 - 自定义规则托管在本仓库 `main` 分支（raw.githubusercontent.com/mufeng510/my-clash-config/main/...），由 `config.ini` 的 `ruleset` / `clash_rule_base` 引用；修改规则文件后需推送到远程才会在订阅端生效。
