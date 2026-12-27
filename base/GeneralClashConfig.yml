@@ -14,4 +14,8 @@ dns:
   use-system-hosts: true
   fake-ip-filter:
     - '+.nas.yq59.top'
-  
+    - '*.lan'
+    - '*.local'
+    - 'localhost.ptlogin2.qq.com'
+    - '+.msftconnecttest.com'
+    - '+.msftncsi.com'

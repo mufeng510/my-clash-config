@@ -12,5 +12,9 @@
 - `models.dev` 同批加入 `rules/Proxy.list`，无歧义。
 - Apple 认证域名 `gsa.apple.com`、`idmsa.apple.com`、`developerservices2.apple.com` 放在 `rules/Direct.list`（`config.ini` 第一条 ruleset，优先于 `Proxy.list` 和 ACL4SSR `Apple.list`），并已从 `rules/Proxy.list` 删除 `DOMAIN, gsa.apple.com`，避免冲突。原因：机场节点 IP 常被 Apple 风控拉黑，登录会误报密码错误。
 
+## 订阅生成器规则语法
+- `config.ini` 的第 3 字段（策略组）由 subconverter 插入，第 4 字段及之后会被静默丢弃。因此 `rules/*.list` 和 `[]` 内联规则中**不要写策略名（如 `DIRECT`）**；`no-resolve` 要放在第 3 位，例如 `IP-CIDR,127.0.0.0/8,no-resolve`，生成后为 `IP-CIDR,127.0.0.0/8,🎯 全球直连,no-resolve`。若写成 `IP-CIDR,127.0.0.0/8,DIRECT,no-resolve`，会生成 `IP-CIDR,127.0.0.0/8,🎯 全球直连,DIRECT`，`no-resolve` 丢失。
+- 私有/保留网段（127/8、10/8、172.16/12、192.168/16、169.254/16、224/4、::1/128、fc00::/7、fe80::/10 等）已由 `config.ini` 的 `ACL4SSR/Clash/LocalAreaNetwork.list` 覆盖，不重复自托管（用户确认 2026-12-27）。
+
 ## 规则集来源
 - 自定义规则托管在本仓库 `main` 分支（raw.githubusercontent.com/mufeng510/my-clash-config/main/...），由 `config.ini` 的 `ruleset` / `clash_rule_base` 引用；修改规则文件后需推送到远程才会在订阅端生效。
